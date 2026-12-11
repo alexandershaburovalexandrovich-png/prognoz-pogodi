@@ -1,0 +1,69 @@
+/* Page-only rules on top of the one system (assets/system.css).
+   No second grid, spacing scale, type scale, radius, button or card style. */
+
+.app { display: flex; flex-direction: column; gap: var(--s-6); }
+/* the hero is exactly the first screen (system.css .hero: height 100vh/100svh); no override, so no neighbour peeks onto screen 1 */
+
+/* each section sits on the page ground, full bleed; its content lives on the single .wrap container's lines */
+.app > section, .app > footer { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.section-head { margin-bottom: var(--head-gap); }
+
+/* phone: let the fixed nav's bar wrap instead of pushing the toggle past the screen */
+@media (max-width: 639px) { .nav__bar { flex-wrap: wrap; } .nav__links { flex-wrap: wrap; } }
+
+/* search */
+.search-form { display: flex; gap: var(--s-3); }
+.city-input { flex: 1; min-width: 0; height: var(--btn-h); padding: 0 var(--s-4); font: 500 var(--t-body)/1 var(--font-text); color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--r-btn); outline: none; }
+.city-input:focus-visible { border-color: var(--action); box-shadow: 0 0 0 3px color-mix(in oklab, var(--action) 22%, transparent); }
+.suggestions, .error-box { border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--line); margin-top: var(--s-3); }
+.suggestions { background: var(--bg); max-height: 264px; overflow-y: auto; }
+.suggestion-item { display: flex; justify-content: space-between; gap: var(--s-3); padding: calc(var(--s-3) + 2px) var(--s-4); font-size: var(--t-body); min-height: 44px; align-items: center; cursor: pointer; }
+.suggestion-item:hover, .suggestion-item.selected { background: color-mix(in oklab, var(--ink) 6%, var(--bg)); }
+.suggestion-item .hint { color: var(--muted); font-size: var(--t-small); }
+.error-box { background: color-mix(in oklab, var(--ink) 62%, var(--bg)); color: var(--bg); padding: var(--s-3) var(--s-4); font-size: var(--t-body); }
+
+/* current weather card (one card style) */
+.current-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-7) var(--s-6); display: flex; flex-direction: column; gap: var(--s-5); }
+.current-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s-4); }
+.current-city { font-size: var(--t-h3); line-height: 1.2; }
+.current-time { color: var(--muted); font-size: var(--t-small); margin-top: var(--s-1); }
+.current-icon { font-size: 64px; line-height: 1; flex-shrink: 0; }
+.current-temp { display: flex; align-items: baseline; gap: var(--s-2); }
+.current-temp span:first-child { font-size: 80px; font-weight: var(--display-weight); line-height: 1; letter-spacing: var(--display-tracking); }
+.current-temp .unit { font-size: var(--t-h3); color: var(--muted); }
+.current-condition { font-size: var(--t-lead); color: var(--muted); }
+.current-details { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-3) var(--s-5); list-style: none; padding: 0; margin: 0; }
+.current-prompt { color: var(--muted); font-size: var(--t-lead); }
+.detail { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: var(--s-3); font-size: var(--t-body); }
+.detail-label { color: var(--muted); }
+.detail-value { font-variant-numeric: tabular-nums; }
+
+/* seven-day rows */
+.daily-list { display: flex; flex-direction: column; gap: var(--s-2); }
+.daily-row { display: flex; align-items: center; gap: var(--s-4); padding: calc(var(--s-3) + 2px) var(--s-4); min-height: 44px; border-radius: var(--r-md); background: color-mix(in oklab, var(--ink) 4%, var(--surface)); }
+.daily-row .day { flex: 0 0 104px; font-weight: 600; font-size: var(--t-body); }
+.daily-row .dow-today { color: var(--accent); }
+.daily-row .icon { flex: 0 0 34px; font-size: 26px; text-align: center; }
+.daily-row .temps { flex: 1; display: flex; align-items: baseline; gap: var(--s-2); font-variant-numeric: tabular-nums; }
+.daily-row .temp-max { font-weight: 600; }
+.daily-row .temp-min { color: var(--muted); }
+.daily-row .cond { flex: 0 0 128px; text-align: right; color: var(--muted); font-size: var(--t-small); }
+
+/* history chips */
+.history-list { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.history-list li button { height: 44px; padding: 0 var(--s-4); font-size: var(--t-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-btn); cursor: pointer; }
+.history-list li button:hover { border-color: var(--action); }
+.footer__legal { color: var(--muted); font-size: var(--t-small); }
+
+/* the footer's "recent cities" word: a link at the button's height, one link look */
+a.ghost-link { display: inline-flex; align-items: center; gap: var(--s-2); font-weight: 500; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; height: 44px; }
+@media (hover: hover) and (pointer: fine) { a.ghost-link:hover { text-decoration-color: currentColor; } }
+
+/* phone: one column, full-width buttons, 44px targets kept */
+@media (max-width: 639px) {
+  .app { padding-top: calc(var(--nav) + var(--s-4)); gap: var(--s-5); }
+  .current-details { grid-template-columns: 1fr; }
+  .search-form { flex-direction: column; }
+  .search-btn, .ghost-btn, .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .current-icon, .daily-row .icon, .suggestion-item { transition: none; } }
